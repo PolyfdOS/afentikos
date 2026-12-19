@@ -4,6 +4,8 @@ description: Add login and database tables to the Supabase app safely - migratio
 ---
 # Database and login
 
+The starter already has: email/password sign-up and login, a protected /app area, a `profiles` table with RLS, and `supabase/migrations/0002_example_items.sql` showing the owner-only pattern. Copy that pattern for every new table.
+
 ## Login
 - Use Supabase Auth: email + password, or email magic link (simplest for users). Add phone/Google later if users ask.
 - Pages: sign up, log in, log out, forgot password. Protect app pages on the server (middleware or server components check the session); a logged-out user is sent to log in.
@@ -18,5 +20,5 @@ description: Add login and database tables to the Supabase app safely - migratio
 ## Prove isolation (required)
 Create 2 test users, A and B. Log in as A, add data. Log in as B: B must see none of A's data, and must not be able to change it even by calling the API directly. Write the result in LOG.md.
 
-## Explain to the person
+## Explain to the person (only if useful, never as a question)
 In plain words: "Each shop owner only sees their own customers, the database itself enforces it, not just the screen."

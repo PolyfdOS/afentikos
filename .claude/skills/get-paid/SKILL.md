@@ -10,7 +10,7 @@ Help the person choose. Start with the simplest that works; move up when volume 
 Customer pays by bank transfer, cash or mobile wallet, or cash on delivery for physical goods. The person confirms the payment and an admin page (admin role only) switches the customer's plan to paid, with the date. Good for the first 10 to 50 customers.
 
 ## Option B: merchant of record (international cards, subscriptions)
-Lemon Squeezy or Paddle sell on the person's behalf and handle sales tax and invoices. Before any setup, the person must check on the platform's own site that they accept sellers and payouts in Morocco today, and what fees apply. Never assume.
+A merchant-of-record platform such as Paddle sells on the person's behalf and handles sales tax and invoices. Before any setup, the person must confirm with the platform (its site or support) that it accepts sellers and payouts in Morocco today, and what fees apply. Never assume. Do not start new projects on Lemon Squeezy: its docs showed (December 2026) that it no longer accepts new sign-ups and is shutting down; check guides/<lang>/06-payments.md.
 Setup: checkout link or overlay -> the platform calls your webhook -> your server verifies the webhook signature (secret in env vars) -> only then mark the user as paid. Test mode first, one full test purchase, then live.
 
 ## Option C: local Moroccan payments
