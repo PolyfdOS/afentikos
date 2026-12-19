@@ -7,13 +7,27 @@ Afentikos is a harness kit that takes care of everything. It turns your AI codin
 - One AI coding tool: Claude Code, Codex, Antigravity, Cursor, Windsurf or VS Code with Copilot (how to install: `guides/en/00-tools.md`).
 - That's it. Accounts (GitHub, Supabase, Vercel) come later, and Afentikos guides you through each one.
 
-## Start
-1. On https://github.com/PolyfdOS/afentikos click the green **Code** button > **Download ZIP**, then unzip it. Rename the folder with your product idea if you like. One folder per product.
-2. Open the folder in your AI tool and send this, nothing else:
+## Start in 5 steps
+
+**1.** Open https://github.com/PolyfdOS/afentikos and click the green **Code** button.
+
+![Click Code](docs/start/1-click-code.png)
+
+**2.** Click **Download ZIP**.
+
+![Download ZIP](docs/start/2-download-zip.png)
+
+![Unzip](docs/start/3-unzip.png)
+
+![Open the folder in your AI tool](docs/start/4-open-folder.png)
+
+**5.** Copy this line, paste it in the chat of your AI tool, press Enter:
+
 ```
 Read AGENTS.md and start.
 ```
-3. Then just talk. Examples: "I have an idea for barbers", "make it more premium", "it shows an error", "how do I get paid?".
+
+Then just talk. Afentikos takes care of everything else.
 
 | Tool | How to open the folder |
 |---|---|
