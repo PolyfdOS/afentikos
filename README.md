@@ -5,7 +5,7 @@ A kit that turns any AI coding assistant (Claude Code, Codex, Antigravity, Curso
 **Start here:** [START_HERE.md](START_HERE.md) (English) · [COMMENCER_ICI.md](COMMENCER_ICI.md) (français)
 
 ```
-Hi Afentikos, read AGENTS.md. I want to build my own product.
+Read AGENTS.md and start.
 ```
 
 | Path | Content |
