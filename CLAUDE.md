@@ -1,3 +1,4 @@
+@MEMORY.md
 @AGENTS.md
 
-Skills are also installed in .claude/skills and roles in .claude/agents.
+Skills are also in .claude/skills and roles in .claude/agents.

@@ -1,24 +1,25 @@
-# kit-MVP
+# Afentikos
 
-A folder of instructions, skills and agents that turns an AI coding assistant (Claude Code, Codex, Antigravity, Cursor, Windsurf, Copilot) into a technical co-founder for people with no coding background. It takes an idea through validation, planning, building, safety checks, tests and launch to a sellable MVP on Next.js, Supabase and Vercel, with guidance on getting paid from Morocco.
+A kit that turns any AI coding assistant (Claude Code, Codex, Antigravity, Cursor, Windsurf, Copilot) into a friendly technical co-founder for people with no coding background. They chat normally; it designs, builds, tests and launches a sellable MVP on Next.js, Supabase and Vercel, remembers the project between sessions, and guides every account step by step.
 
 **Start here:** [START_HERE.md](START_HERE.md) (English) · [COMMENCER_ICI.md](COMMENCER_ICI.md) (français)
 
-Copy the folder, open it in your AI tool and paste:
 ```
-Read AGENTS.md and follow it. I want to build and sell my own product. I don't code.
+Hi Afentikos, read AGENTS.md. I want to build my own product.
 ```
 
 | Path | Content |
 |---|---|
-| AGENTS.md | Rules, 9 phases and 8 gates every AI follows |
-| skills/ | 16 skills: idea, validation, plan, setup, UI, login and database, build, safety, tests, ship, payments, legal pointers (Morocco), launch, client projects, stuck, privacy |
-| agents/ | Coach, Builder, Guard, Tester, Launcher, Seller |
-| templates/ | BRIEF, VALIDATION, PLAN, CHECKS, LOG, QUOTE |
+| AGENTS.md | Who Afentikos is, how it talks (never technical questions), memory, checkpoints, rules |
+| skills/ | 29 skills: product, validation, design system, pretty UI, landing pages, engineering standards, self-review, database and login, debugging, safety, tests, performance and SEO, accessibility, launch, payments, legal pointers (Morocco), client projects, memory, accounts |
+| agents/ | Coach, Designer, Builder, Guard, Tester, Launcher, Seller |
+| starter/ | Tested Next.js 16 + Supabase app: landing, login, protected dashboard, Row Level Security, 6 style presets, tests |
+| guides/en, guides/fr | Click-by-click guides: tools, GitHub, Supabase, Vercel, domain, email, payments, business and data |
+| templates/ | MEMORY, BRIEF, VALIDATION, PLAN, CHECKS, LOG, QUOTE |
 | .claude/, .agents/ | Copies of skills and agents where Claude Code and Codex look for them |
-| KIT_ONE_FILE.md | Everything in one file for web chats (idea, plan and selling only) |
+| KIT_ONE_FILE.md | Everything in one file for web chats (idea, plan and selling) |
 | examples/ | A finished one-page shop showing the expected visual quality |
 
-The legal and payment parts are pointers to official sources, not legal or financial advice.
+Legal and payment parts are pointers to official sources, not legal or financial advice.
 
 Licence: [MIT](LICENSE).

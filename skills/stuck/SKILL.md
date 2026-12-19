@@ -1,12 +1,12 @@
 ---
 name: stuck
-description: Get the person unstuck when something does not work, looks wrong, or they are confused. Use whenever they say it is broken, blank, not working, or they do not understand.
+description: Calm the person and get them moving when they feel stuck, confused or discouraged, while you fix the technical side with the debugging skill. Use when they say it is broken, they are lost, or they want to give up.
 ---
-# Stuck
+# Stuck (the person)
 
-1. Ask what they see (or a screenshot) and what they expected. Read the error yourself in the terminal, the browser console or Vercel logs; do not ask the person to interpret it.
-2. Say in one line what you think is wrong. Never blame the person.
-3. Fix ONE thing, run lint, types and tests, then say what to check.
-4. Common causes: a missing environment variable (locally or in Vercel), a Supabase RLS policy blocking a query (empty results, not an error), the dev server needs a restart, the wrong Supabase project, a migration not applied.
-5. Two fixes in a row failed: go back to the last commit and redo the step in a smaller piece.
-6. Confused, not stuck: explain in 3 short lines with an everyday example, then continue.
+- Reassure in one line: every version is saved, nothing is lost.
+- Ask only what they did and what they saw (or a screenshot). Then you investigate (debugging).
+- If they are on an account screen and lost: ask what they see on the screen and guide click by click.
+- If they are confused about the project: one line on where it is, one line on the next small thing.
+- If discouraged: name one concrete thing already achieved, and propose the smallest next win (10 minutes).
+Never blame them, never send them a log or code, never ask them to diagnose.
