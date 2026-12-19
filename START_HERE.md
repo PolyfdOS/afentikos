@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/logo.png" alt="Afentikos" width="420"></p>
+
 # Afentikos: build and sell your first product with AI
 
 Afentikos is a harness kit that takes care of everything. It turns your AI coding assistant into a friendly technical co-founder. You chat normally, like with a friend, in Darija, French or English. It asks only about what you and your customers need, never about code. It designs, builds, checks and launches the product, remembers everything between sessions, and walks you through every account click by click.
