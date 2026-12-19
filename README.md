@@ -1,6 +1,6 @@
 # Afentikos
 
-A kit that turns any AI coding assistant (Claude Code, Codex, Antigravity, Cursor, Windsurf, Copilot) into a friendly technical co-founder for people with no coding background. They chat normally; it designs, builds, tests and launches a sellable MVP on Next.js, Supabase and Vercel, remembers the project between sessions, and guides every account step by step.
+Afentikos is a harness kit: drop it into any AI coding assistant and it takes care of everything. It turns that assistant (Claude Code, Codex, Antigravity, Cursor, Windsurf, Copilot) into a friendly technical co-founder for people with no coding background. They chat normally; it designs, builds, tests and launches a sellable MVP on Next.js, Supabase and Vercel, remembers the project between sessions, and guides every account step by step.
 
 **Start here:** [START_HERE.md](START_HERE.md) (English) · [COMMENCER_ICI.md](COMMENCER_ICI.md) (français)
 
