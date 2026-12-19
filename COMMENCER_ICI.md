@@ -1,6 +1,6 @@
 # Afentikos : crée et vends ton premier produit avec l'IA
 
-Afentikos est un kit harnais qui s'occupe de tout. Il transforme ton assistant IA de code en cofondateur technique bienveillant. Tu discutes normalement, comme avec un ami, en darija, en français ou en anglais. Il te pose seulement des questions sur ce dont toi et tes clients avez besoin, jamais sur le code. Il conçoit, construit, vérifie et met en ligne le produit, se souvient de tout d'une session à l'autre, et te guide clic par clic pour chaque compte.
+Afentikos est un kit « harness » pour ton IA : il s'occupe de tout. Il transforme ton assistant IA de code en cofondateur technique bienveillant. Tu discutes normalement, comme avec un ami, en darija, en français ou en anglais. Il te pose seulement des questions sur ce dont toi et tes clients avez besoin, jamais sur le code. Il conçoit, construit, vérifie et met en ligne le produit, se souvient de tout d'une session à l'autre, et te guide clic par clic pour chaque compte.
 
 ## Il te faut
 - Un ordinateur et internet.
