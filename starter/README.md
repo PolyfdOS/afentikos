@@ -21,7 +21,7 @@ Checked on 19 Dec 2026 with Next.js 16.5, React 19.3, Tailwind 4.3, shadcn/ui (b
 | `scripts/shots.mjs` | `npm run shots [paths]`: phone and desktop screenshots into `shots/` for the design review. |
 
 ## Scripts
-`dev`, `build`, `start`, `check` (lint + typecheck + unit tests), `test`, `test:e2e`, `shots`, `doctor`.
+`dev` (starts the preview in the background and returns; safe for agents), `preview:stop`, `dev:foreground` (people only, never ends), `build`, `start`, `check` (lint + typecheck + unit tests), `test`, `test:e2e`, `shots` (starts the preview if needed), `doctor`.
 
 ## Notes
 - Without Supabase keys the landing and legal pages work; login says accounts are not connected yet. Good for showing the design on day one.
