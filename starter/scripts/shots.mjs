@@ -2,7 +2,7 @@
 import { chromium, devices } from "@playwright/test";
 import fs from "node:fs";
 
-const base = process.env.BASE_URL ?? "http://localhost:3000";
+const base = process.env.BASE_URL ?? `http://localhost:${process.env.PORT ?? "3000"}`;
 const paths = process.argv.slice(2).length ? process.argv.slice(2) : ["/", "/login", "/signup"];
 fs.mkdirSync("shots", { recursive: true });
 const browser = await chromium.launch();

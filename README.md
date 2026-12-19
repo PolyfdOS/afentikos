@@ -1,12 +1,32 @@
+<p align="center"><img src="docs/brand/logo.png" alt="Afentikos" width="420"></p>
+
 # Afentikos
 
-A kit that turns any AI coding assistant (Claude Code, Codex, Antigravity, Cursor, Windsurf, Copilot) into a friendly technical co-founder for people with no coding background. They chat normally; it designs, builds, tests and launches a sellable MVP on Next.js, Supabase and Vercel, remembers the project between sessions, and guides every account step by step.
+Afentikos is a harness kit: drop it into any AI coding assistant and it takes care of everything. It turns that assistant (Claude Code, Codex, Antigravity, Cursor, Windsurf, Copilot) into a friendly technical co-founder for people with no coding background. They chat normally; it designs, builds, tests and launches a sellable MVP on Next.js, Supabase and Vercel, remembers the project between sessions, and guides every account step by step.
 
 **Start here:** [START_HERE.md](START_HERE.md) (English) · [COMMENCER_ICI.md](COMMENCER_ICI.md) (français)
 
+## Start in 5 steps
+
+**1.** Open https://github.com/PolyfdOS/afentikos and click the green **Code** button.
+
+![Click Code](docs/start/1-click-code.png)
+
+**2.** Click **Download ZIP**.
+
+![Download ZIP](docs/start/2-download-zip.png)
+
+![Unzip](docs/start/3-unzip.png)
+
+![Open the folder in your AI tool](docs/start/4-open-folder.png)
+
+**5.** Copy this line, paste it in the chat of your AI tool, press Enter:
+
 ```
-Hi Afentikos, read AGENTS.md. I want to build my own product.
+Read AGENTS.md and start.
 ```
+
+Then just talk. Afentikos takes care of everything else.
 
 | Path | Content |
 |---|---|

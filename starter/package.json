@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/preview.mjs",
+    "dev:foreground": "next dev",
+    "preview": "node scripts/preview.mjs",
+    "preview:stop": "node scripts/preview.mjs stop",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -11,7 +14,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm test",
-    "shots": "node scripts/shots.mjs",
+    "shots": "node scripts/preview.mjs && node scripts/shots.mjs",
     "doctor": "node scripts/doctor.mjs"
   },
   "dependencies": {
