@@ -20,3 +20,5 @@ Read AGENTS.md and follow it. I want to build and sell my own product. I don't c
 | examples/ | A finished one-page shop showing the expected visual quality |
 
 The legal and payment parts are pointers to official sources, not legal or financial advice.
+
+Licence: [MIT](LICENSE).
