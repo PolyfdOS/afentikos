@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dar Souk · Moroccan crafts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF6EE; --sand:#F3E8D6; --ink:#1F1A17; --mute:#7A6E64; --line:#EADFCF;
+    --majorelle:#2B4BC8; --terra:#C65D3B; --saffron:#E9A93B; --mint:#2F8F6B; --bad:#B42318;
+    --radius:20px; --shadow:0 10px 30px rgba(60,40,20,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--majorelle);outline-offset:3px;border-radius:10px}
+
+  /* top bar + header */
+  .topbar{background:var(--ink);color:#F6EBDD;text-align:center;font-size:13px;padding:8px 12px;letter-spacing:.3px}
+  header{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:14px 22px}
+  .logo{display:flex;align-items:center;gap:10px;font:700 24px Fraunces,serif;text-decoration:none;color:var(--ink)}
+  .logo i{width:34px;height:34px;border-radius:10px;background:conic-gradient(from 45deg,var(--majorelle) 0 25%,var(--terra) 0 50%,var(--saffron) 0 75%,var(--mint) 0);display:inline-block;transform:rotate(45deg) scale(.8)}
+  .search{flex:1;max-width:420px;margin-left:auto;position:relative}
+  .search input{width:100%;height:46px;border:1.5px solid var(--line);border-radius:999px;padding:0 18px 0 44px;font:inherit;background:#fff}
+  .search span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mute)}
+  .cartbtn{position:relative;height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;display:flex;align-items:center;gap:8px}
+  .badge{min-width:22px;height:22px;border-radius:99px;background:var(--saffron);color:var(--ink);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+  .badge.bump{animation:bump .35s ease}
+  @keyframes bump{50%{transform:scale(1.35)}}
+
+  /* hero */
+  .hero{max-width:1180px;margin:26px auto 0;padding:0 22px}
+  .heroin{position:relative;overflow:hidden;border-radius:28px;background:var(--majorelle);color:#fff;padding:56px 48px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+  .heroin:after{content:"";position:absolute;inset:0;opacity:.16;background:
+    conic-gradient(from 45deg at 50% 50%,#fff 0 25%,transparent 0 50%,#fff 0 75%,transparent 0) 0 0/56px 56px;mask:linear-gradient(90deg,transparent 35%,#000)}
+  .hero h1{font-size:clamp(34px,5vw,58px);line-height:1.02;margin:0 0 14px}
+  .hero p{font-size:18px;opacity:.9;margin:0 0 26px;max-width:460px}
+  .cta{height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--saffron);color:var(--ink);font-weight:700;font-size:16px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .heroart{position:relative;z-index:1;display:flex;gap:14px;justify-content:center;font-size:clamp(54px,8vw,92px)}
+  .heroart span{background:rgba(255,255,255,.14);border-radius:24px;padding:14px 18px;backdrop-filter:blur(4px)}
+  .heroart span:nth-child(2){transform:translateY(-18px)}
+
+  /* trust strip */
+  .trust{max-width:1180px;margin:18px auto 0;padding:0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .trust div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:14px}
+  .trust b{display:block;font-size:15px}
+
+  /* shop */
+  main{max-width:1180px;margin:34px auto;padding:0 22px}
+  .head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .head h2{font-size:34px;margin:0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;color:var(--ink)}
+  .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(60,40,20,.16)}
+  .art{position:relative;aspect-ratio:4/3;display:grid;place-items:center;font-size:84px}
+  .art:before{content:"";position:absolute;inset:0;opacity:.22;background:conic-gradient(from 45deg,#fff 0 25%,transparent 0 50%,#fff 0 75%,transparent 0) 0 0/36px 36px}
+  .art span{position:relative;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+  .art .tag{position:absolute;filter:none;top:12px;left:12px;background:#fff;color:var(--ink);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px}
+  .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .cat{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);font-weight:600}
+  .body h3{margin:0;font-size:20px}
+  .stars{color:var(--saffron);font-size:14px}.stars small{color:var(--mute);margin-left:4px}
+  .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px}
+  .price{font:700 22px Fraunces,serif}.price small{font:500 13px Inter;color:var(--mute)}
+  .add{height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--terra);color:#fff;font-weight:700}
+  .add:active{transform:scale(.97)}
+  .none{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px}
+
+  /* reviews */
+  .reviews{margin-top:56px;display:grid;grid-template-columns:1fr 1.2fr;gap:28px}
+  .panel{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .panel h2{margin:0 0 6px;font-size:28px}
+  label{font-weight:600;font-size:14px;display:block;margin:14px 0 6px}
+  textarea,.field input,.field select{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+  textarea{min-height:96px;resize:vertical}
+  .msg{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px}
+  .primary{height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:700}
+  .review{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .avatar{flex:0 0 38px;height:38px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-weight:700;color:var(--terra)}
+  .review p{margin:2px 0 0;word-break:break-word}
+  .empty{color:var(--mute)}
+
+  /* drawer */
+  .scrim{position:fixed;inset:0;background:rgba(31,26,23,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--cream);z-index:50;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.18)}
+  body.open .scrim{opacity:1;pointer-events:auto}
+  body.open .drawer{transform:none}
+  .dhead{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+  .dhead h2{margin:0;font-size:26px}
+  .x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px}
+  .dbody{flex:1;overflow:auto;padding:8px 22px}
+  .ship{padding:14px 22px;border-bottom:1px solid var(--line);font-size:14px}
+  .meter{height:8px;border-radius:9px;background:var(--sand);margin-top:8px;overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--mint);border-radius:9px;transition:width .3s}
+  .line{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+  .thumb{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:30px}
+  .line b{display:block}.line small{color:var(--mute)}
+  .qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:#fff;margin-top:6px;width:max-content}
+  .qty button{width:38px;height:38px;border:0;background:none;font-size:18px}
+  .qty input{width:40px;height:38px;border:0;text-align:center;font:600 15px Inter;background:none}
+  .rm{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline}
+  .sum{padding:18px 22px;border-top:1px solid var(--line);background:#fff}
+  .sum div{display:flex;justify-content:space-between;margin:4px 0;color:var(--mute)}
+  .sum .tot{color:var(--ink);font:700 22px Fraunces,serif;margin-top:10px}
+  .checkout{width:100%;height:54px;margin-top:14px;border:0;border-radius:999px;background:var(--terra);color:#fff;font-weight:700;font-size:16px}
+  .checkout:disabled{opacity:.45;cursor:not-allowed}
+  .field{margin-top:4px}
+
+  /* toast + checks + footer */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:14px;font-weight:600;z-index:60;transition:transform .3s;box-shadow:var(--shadow)}
+  .toast.show{transform:translate(-50%,0)}
+  #checks p{margin:6px 0;font-weight:600}.ok{color:var(--mint)}.bad{color:var(--bad)}
+  .devtools{margin-top:28px}
+  .ghost{height:44px;padding:0 18px;border-radius:999px;border:1.5px dashed var(--mute);background:transparent;color:var(--mute);font-weight:600}
+  footer{margin-top:60px;background:var(--ink);color:#E8DCCB}
+  footer .in{max-width:1180px;margin:0 auto;padding:36px 22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px}
+  footer b{font:700 22px Fraunces,serif;color:#fff}
+
+  @media (max-width:820px){
+    .heroin{grid-template-columns:1fr;padding:36px 26px}
+    .heroart{justify-content:flex-start}
+    .trust{grid-template-columns:1fr}
+    .reviews{grid-template-columns:1fr}
+    .search{display:none}
+    .cartbtn .label{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="topbar">Free delivery in Morocco from 500 MAD · Cash on delivery</div>
+<header>
+  <div class="bar">
+    <a class="logo" href="#"><i></i>Dar Souk</a>
+    <label class="search" for="q"><span>🔍</span><input id="q" type="search" placeholder="Search argan, tajine…" aria-label="Search products"></label>
+    <button class="cartbtn" id="openCart" aria-label="Open cart">🛒 <span class="label">Cart</span> <span class="badge" id="count">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="heroin">
+    <div style="position:relative;z-index:1">
+      <h1>Handmade in Morocco, delivered to your door</h1>
+      <p>Argan oil from Essaouira, babouches from Fès, tajines from Safi. Made by artisans, priced fairly.</p>
+      <button class="cta" onclick="document.getElementById('shop').scrollIntoView()">Shop the collection</button>
+    </div>
+    <div class="heroart" aria-hidden="true"><span>🫙</span><span>🥿</span><span>🍲</span></div>
+  </div>
+</section>
+
+<div class="trust">
+  <div>🚚 <span><b>Fast delivery</b>48 h in Casablanca and Rabat</span></div>
+  <div>💵 <span><b>Cash on delivery</b>Pay when you receive</span></div>
+  <div>↩️ <span><b>Easy returns</b>7 days, no questions</span></div>
+</div>
+
+<main id="shop">
+  <div class="head">
+    <h2>The collection</h2>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="products"></div>
+
+  <section class="reviews">
+    <div class="panel">
+      <h2>Leave a review</h2>
+      <p class="empty">Tell other customers what you liked.</p>
+      <form id="rf">
+        <label for="rt">Your review</label>
+        <textarea id="rt" placeholder="The argan oil smells amazing…"></textarea>
+        <div class="msg" id="revMsg" role="status"></div>
+        <button class="primary">Send review</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>What customers say</h2>
+      <div id="reviews"></div>
+    </div>
+  </section>
+
+  <div class="devtools">
+    <button class="ghost" id="run">Run checks</button>
+    <div id="checks"></div>
+  </div>
+</main>
+
+<footer><div class="in"><div><b>Dar Souk</b><br>Moroccan crafts, made by hand.</div><div>Casablanca · Rabat · Marrakech<br>Training project, ALX Vibe Coding S3</div></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="dhead"><h2>Your cart</h2><button class="x" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="ship" id="ship"></div>
+  <div class="dbody">
+    <div id="cart"></div>
+    <div class="msg" id="cartMsg" role="status"></div>
+    <form id="cf" class="field" hidden>
+      <label for="cn">Full name</label><input id="cn" autocomplete="name">
+      <label for="cp">Phone</label><input id="cp" inputmode="tel" placeholder="06 12 34 56 78" autocomplete="tel">
+      <label for="cc">City</label>
+      <select id="cc"><option value="">Choose a city</option><option>Casablanca</option><option>Rabat</option><option>Marrakech</option><option>Fès</option><option>Tanger</option><option>Agadir</option></select>
+      <div class="msg" id="formMsg" role="status"></div>
+    </form>
+  </div>
+  <div class="sum">
+    <div><span>Subtotal</span><span id="sub">0 MAD</span></div>
+    <div><span>Delivery</span><span id="del">-</span></div>
+    <div class="tot"><span>Total</span><span id="total">0 MAD</span></div>
+    <button class="checkout" id="checkout" disabled>Checkout</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const PRODUCTS = [
+  { id:'argan',     emoji:'\u{1FAD9}', name:'Argan oil',       cat:'Beauty',  price:120, color:'#E9A93B', rating:4.9, reviews:212, tag:'Bestseller' },
+  { id:'babouches', emoji:'\u{1F97F}', name:'Babouches',       cat:'Fashion', price:250, color:'#C65D3B', rating:4.7, reviews:98 },
+  { id:'tajine',    emoji:'\u{1F372}', name:'Tajine',          cat:'Kitchen', price:180, color:'#2F8F6B', rating:4.8, reviews:156, tag:'Handmade' },
+  { id:'zellige',   emoji:'\u{1F7E6}', name:'Zellige tile',    cat:'Home',    price:90,  color:'#2B4BC8', rating:4.6, reviews:64 },
+  { id:'tea',       emoji:'\u{1FAD6}', name:'Tea set',         cat:'Kitchen', price:340, color:'#8C5A3C', rating:4.8, reviews:87, tag:'New' },
+  { id:'soap',      emoji:'\u{1F9FC}', name:'Black soap',      cat:'Beauty',  price:60,  color:'#5B4A3F', rating:4.7, reviews:140 },
+  { id:'lantern',   emoji:'\u{1FA94}', name:'Brass lantern',   cat:'Home',    price:420, color:'#B9872F', rating:4.9, reviews:45 },
+  { id:'rug',       emoji:'\u{1F9F6}', name:'Berber cushion',  cat:'Home',    price:290, color:'#A23E48', rating:4.5, reviews:38 },
+];
+const MAX_QTY = 10, MAX_REVIEW = 300, FREE_DELIVERY = 500, DELIVERY_FEE = 30;
+
+/* ---------- pure functions: data in, data out (the checks use these) ---------- */
+function validQty(v) {
+  const s = String(v).trim(), n = Number(s);
+  if (s === '' || !Number.isInteger(n) || n < 1 || n > MAX_QTY)
+    return { ok:false, error:'Quantity must be a whole number from 1 to ' + MAX_QTY + '.' };
+  return { ok:true, n };
+}
+function addToCart(cart, id) {
+  const cur = cart[id] || 0;
+  if (cur >= MAX_QTY) return { cart, error:'Max ' + MAX_QTY + ' per order.' };
+  return { cart:{ ...cart, [id]:cur + 1 }, error:null };
+}
+function setQty(cart, id, v) {
+  const q = validQty(v);
+  if (!q.ok) return { cart, error:q.error };
+  return { cart:{ ...cart, [id]:q.n }, error:null };
+}
+function removeFromCart(cart, id) { const c = { ...cart }; delete c[id]; return c; }
+function cartTotal(cart) {
+  return Object.entries(cart).reduce((sum, [id, q]) => {
+    const p = PRODUCTS.find(x => x.id === id);
+    return p ? sum + p.price * q : sum;
+  }, 0);
+}
+function addReview(list, text) {
+  const t = String(text).trim();
+  if (!t) return { list, error:'Write something first.' };
+  if (t.length > MAX_REVIEW) return { list, error:'Too long: ' + MAX_REVIEW + ' characters maximum.' };
+  return { list:[...list, t], error:null };
+}
+function validOrder(o) {
+  if (String(o.name).trim().length < 2) return 'Please write your full name.';
+  if (!/^0[5-7](\s?\d{2}){4}$/.test(String(o.phone).trim())) return 'Phone: 10 digits starting with 05, 06 or 07.';
+  if (!o.city) return 'Please choose a city.';
+  return null;
+}
+
+/* ---------- state ---------- */
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+let cart = load('cart', {}), reviews = load('reviews', []), filter = 'All', query = '';
+const save = () => { localStorage.setItem('cart', JSON.stringify(cart)); localStorage.setItem('reviews', JSON.stringify(reviews)); };
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const mad = n => n.toLocaleString('fr-MA') + ' MAD';
+
+/* ---------- rendering: customer text always goes through textContent ---------- */
+function renderChips() {
+  const cats = ['All', ...new Set(PRODUCTS.map(p => p.cat))];
+  $('chips').replaceChildren(...cats.map(c => {
+    const b = el('button', { className:'chip', textContent:c });
+    b.setAttribute('aria-pressed', c === filter);
+    b.onclick = () => { filter = c; renderChips(); renderProducts(); };
+    return b;
+  }));
+}
+function renderProducts() {
+  const list = PRODUCTS.filter(p => (filter === 'All' || p.cat === filter) && p.name.toLowerCase().includes(query));
+  const box = $('products');
+  if (!list.length) return box.replaceChildren(el('p', { className:'none', textContent:'No product matches your search.' }));
+  box.replaceChildren(...list.map(p => {
+    const art = el('div', { className:'art' }, el('span', { textContent:p.emoji }));
+    art.style.background = p.color;
+    if (p.tag) art.append(el('span', { className:'tag', textContent:p.tag }));
+    const add = el('button', { className:'add', textContent:'Add to cart' });
+    add.setAttribute('aria-label', 'Add ' + p.name + ' to cart');
+    add.onclick = () => { const r = addToCart(cart, p.id); if (r.error) return toast(r.error); cart = r.cart; save(); renderCart(); toast(p.name + ' added to your cart'); bump(); };
+    return el('article', { className:'card' }, art,
+      el('div', { className:'body' },
+        el('div', { className:'cat', textContent:p.cat }),
+        el('h3', { textContent:p.name }),
+        el('div', { className:'stars', textContent:'★★★★★'.slice(0, Math.round(p.rating)) }, el('small', { textContent:p.rating + ' · ' + p.reviews + ' reviews' })),
+        el('div', { className:'row' }, el('div', { className:'price', textContent:p.price + ' ' }, el('small', { textContent:'MAD' })), add)));
+  }));
+}
+function renderCart() {
+  const ids = Object.keys(cart).filter(id => PRODUCTS.some(p => p.id === id));
+  const items = ids.reduce((n, id) => n + cart[id], 0);
+  $('count').textContent = items;
+  const box = $('cart');
+  if (!ids.length) box.replaceChildren(el('p', { className:'empty', textContent:'Your cart is empty. The argan oil is a good start.' }));
+  else box.replaceChildren(...ids.map(id => {
+    const p = PRODUCTS.find(x => x.id === id);
+    const thumb = el('div', { className:'thumb', textContent:p.emoji }); thumb.style.background = p.color + '33';
+    const input = el('input', { value:cart[id], inputMode:'numeric' }); input.setAttribute('aria-label', 'Quantity of ' + p.name);
+    input.onchange = () => { const r = setQty(cart, id, input.value); $('cartMsg').textContent = r.error || ''; cart = r.cart; save(); renderCart(); };
+    const minus = el('button', { textContent:'−', type:'button' }); minus.setAttribute('aria-label', 'One less ' + p.name);
+    minus.onclick = () => { cart = cart[id] <= 1 ? removeFromCart(cart, id) : setQty(cart, id, cart[id] - 1).cart; $('cartMsg').textContent = ''; save(); renderCart(); };
+    const plus = el('button', { textContent:'+', type:'button' }); plus.setAttribute('aria-label', 'One more ' + p.name);
+    plus.onclick = () => { const r = addToCart(cart, id); $('cartMsg').textContent = r.error || ''; cart = r.cart; save(); renderCart(); };
+    const rm = el('button', { className:'rm', textContent:'Remove', type:'button' });
+    rm.onclick = () => { cart = removeFromCart(cart, id); save(); renderCart(); };
+    return el('div', { className:'line' }, thumb,
+      el('div', {}, el('b', { textContent:p.name }), el('small', { textContent:p.price + ' MAD each' }), el('div', { className:'qty' }, minus, input, plus)),
+      el('div', { style:'text-align:right' }, el('b', { textContent:mad(p.price * cart[id]) }), rm));
+  }));
+  const sub = cartTotal(cart), del = !sub ? 0 : sub >= FREE_DELIVERY ? 0 : DELIVERY_FEE;
+  $('sub').textContent = mad(sub);
+  $('del').textContent = !sub ? '-' : del ? mad(del) : 'Free';
+  $('total').textContent = mad(sub + del);
+  const left = Math.max(0, FREE_DELIVERY - sub);
+  const meter = el('div', { className:'meter' }, el('i')); meter.firstChild.style.width = Math.min(100, sub / FREE_DELIVERY * 100) + '%';
+  $('ship').replaceChildren(el('span', { textContent: left ? 'Add ' + mad(left) + ' for free delivery' : '🎉 You get free delivery' }), meter);
+  $('checkout').disabled = !ids.length;
+  $('cf').hidden = !ids.length;
+}
+function renderReviews(list, box) {
+  if (!list.length) return box.replaceChildren(el('p', { className:'empty', textContent:'No reviews yet. Be the first.' }));
+  box.replaceChildren(...list.slice().reverse().map(t =>
+    el('div', { className:'review' }, el('div', { className:'avatar', textContent:'★' }), el('div', {}, el('b', { textContent:'Customer' }), el('p', { textContent:t })))));
+}
+let tId; function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(tId); tId = setTimeout(() => e.classList.remove('show'), 2200); }
+function bump() { const b = $('count'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+const openCart = () => document.body.classList.add('open'), closeCart = () => document.body.classList.remove('open');
+
+/* ---------- events ---------- */
+$('openCart').onclick = openCart; $('closeCart').onclick = closeCart; $('scrim').onclick = closeCart;
+addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+$('q').oninput = e => { query = e.target.value.trim().toLowerCase(); renderProducts(); };
+$('rf').onsubmit = e => {
+  e.preventDefault();
+  const r = addReview(reviews, $('rt').value); $('revMsg').textContent = r.error || '';
+  if (r.error) return;
+  reviews = r.list; save(); renderReviews(reviews, $('reviews')); $('rt').value = ''; toast('Thank you for your review');
+};
+$('checkout').onclick = () => {
+  const err = validOrder({ name:$('cn').value, phone:$('cp').value, city:$('cc').value });
+  $('formMsg').textContent = err || '';
+  if (err) return;
+  // A real shop sends only product ids and quantities; the server recalculates every price.
+  toast('Order received: ' + $('total').textContent + ', cash on delivery');
+  cart = {}; save(); renderCart(); closeCart();
+};
+
+/* ---------- automatic checks: never touch the real cart or reviews ---------- */
+$('run').onclick = () => {
+  const results = [];
+  const check = (name, fn) => { let ok = false; try { ok = !!fn(); } catch { ok = false; } results.push({ name, ok }); };
+  check('1. 1 Argan oil: total is 120 MAD', () => cartTotal(addToCart({}, 'argan').cart) === 120);
+  check('2. 2 Argan oil + 1 Tajine: total is 420 MAD', () => cartTotal({ argan:2, tajine:1 }) === 420);
+  check('3. A quantity of 0 or -1 is refused', () => setQty({ argan:1 }, 'argan', 0).error && setQty({ argan:1 }, 'argan', -1).error);
+  check('4. A quantity of 11 is refused', () => setQty({ argan:1 }, 'argan', 11).error !== null);
+  check('5. The attack review is shown as text', () => {
+    const attack = '<img src=x onerror="alert(\'hacked\')">';
+    const box = document.createElement('div');
+    renderReviews(addReview([], attack).list, box);
+    return box.querySelector('img') === null && box.textContent.includes(attack);
+  });
+  const failed = results.filter(r => !r.ok).length;
+  $('checks').replaceChildren(...results.map(r => el('p', { className:r.ok ? 'ok' : 'bad', textContent:(r.ok ? '✅ ' : '❌ ') + r.name })),
+    el('p', { textContent:failed ? failed + ' check(s) failed' : 'All checks passed' }));
+};
+
+renderChips(); renderProducts(); renderCart(); renderReviews(reviews, $('reviews'));
+</script>
+</body>
+</html>
