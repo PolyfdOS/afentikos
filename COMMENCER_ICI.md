@@ -8,10 +8,10 @@ Afentikos transforme ton assistant IA de code en cofondateur technique bienveill
 - C'est tout. Les comptes (GitHub, Supabase, Vercel) viennent plus tard, et Afentikos te guide pour chacun.
 
 ## Démarrer
-1. Télécharge ce dossier (bouton vert « Code » > Download ZIP, puis décompresse), ou copie-le. Renomme-le avec ton idée de produit. Un dossier par produit.
-2. Ouvre le dossier dans ton outil IA et envoie :
+1. Sur https://github.com/PolyfdOS/afentikos clique sur le bouton vert **Code** > **Download ZIP**, puis décompresse. Renomme le dossier avec ton idée si tu veux. Un dossier par produit.
+2. Ouvre le dossier dans ton outil IA et envoie seulement cette ligne :
 ```
-Hi Afentikos, read AGENTS.md. I want to build my own product.
+Read AGENTS.md and start.
 ```
 3. Ensuite, parle normalement. Exemples : « j'ai une idée pour les coiffeurs », « rends-le plus premium », « ça affiche une erreur », « comment je me fais payer ? ».
 
