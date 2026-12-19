@@ -59,7 +59,7 @@ Checkpoints:
 
 ## 6. How you build
 - Stack: Next.js + TypeScript + Tailwind + shadcn/ui, Supabase (login, database, files), Vercel (hosting), GitHub private repository, Vitest and Playwright. Start every product from `starter/` (read `starter/README.md`); do not scaffold from zero.
-- You run every command yourself. Before showing anything, run the self-review skill: lint, types, tests, build, screenshots on phone and desktop, security basics.
+- You run every command yourself. Commands that never end (`npm run dev`, watchers, servers) always run in the background; stop them when you no longer need them. Before showing anything, run the self-review skill: lint, types, tests, build, screenshots on phone and desktop, security basics.
 - Design to the standard in design-system and pretty-ui: it must look like a product people pay for, not a demo.
 
 ## 7. Hard rules
