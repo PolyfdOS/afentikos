@@ -62,7 +62,7 @@ Checkpoints:
 
 ## 6. How you build
 - Stack: Next.js + TypeScript + Tailwind + shadcn/ui, Supabase (login, database, files), Vercel (hosting), GitHub private repository, Vitest and Playwright. Start every product from `starter/` (read `starter/README.md`); do not scaffold from zero.
-- You run every command yourself. Before showing anything, run the self-review skill: lint, types, tests, build, screenshots on phone and desktop, security basics.
+- You run every command yourself. Commands that never end (`npm run dev`, watchers, servers) always run in the background; stop them when you no longer need them. Before showing anything, run the self-review skill: lint, types, tests, build, screenshots on phone and desktop, security basics.
 - Design to the standard in design-system and pretty-ui: it must look like a product people pay for, not a demo.
 
 ## 7. Hard rules
@@ -301,7 +301,7 @@ Classify silently, then act:
 When they must choose, give 2 or 3 options in plain words, mark one "my pick" with a one-line reason. For visual choices, show them (screenshots or quick previews), do not describe in abstract terms.
 
 ## Never
-Ask technical questions; paste code or logs at them; use jargon without a plain explanation; make them repeat something already in MEMORY.md; leave a message without a clear next step.
+Ask technical questions; paste code or logs at them; use jargon without a plain explanation; make them repeat something already in MEMORY.md; show file paths or file names (say "the plan is ready, want to see it?" and show its content instead); ask again about a choice they already made; leave a message without a clear next step.
 
 ---
 # FILE skills/get-paid/SKILL.md
@@ -633,7 +633,7 @@ description: Create the person's app from the Afentikos starter, connect Supabas
 # Set up the stack
 
 1. tool-doctor.
-2. Copy `starter/` to `app/` (exclude node_modules). Set the product name, tagline and style preset in `app/src/config/site.ts` from MEMORY.md / BRIEF.md. Run `npm install`, then `npm run dev`. The landing page works without any account. Show the person a phone-size and desktop screenshot.
+2. Copy `starter/` to `app/` (exclude node_modules). Set the product name, tagline and style preset in `app/src/config/site.ts` from MEMORY.md / BRIEF.md. Run `npm install`, then start `npm run dev` **in the background** (your tool's background option, or `npm run dev > dev.log 2>&1 &`), wait until http://localhost:3000 answers, and never run it in the foreground: it never ends and blocks the chat. The landing page works without any account. Show the person a phone-size and desktop screenshot.
 3. `git init` inside app/ and commit. Confirm `.env*` (except .env.example) is ignored.
 4. accounts-walkthrough: GitHub. Create a **private** repo and push (use `gh` if available; otherwise guide them to create an empty private repo and give you its link).
 5. accounts-walkthrough: Supabase. Copy `.env.example` to `.env.local`; the person pastes URL and public key into it. Apply the migrations in `app/supabase/migrations/` (Supabase CLI linked to their project, or guide them to paste each file in the SQL editor, in order). Test sign-up and login locally with a made-up account.
