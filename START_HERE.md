@@ -8,10 +8,10 @@ Afentikos turns your AI coding assistant into a friendly technical co-founder. Y
 - That's it. Accounts (GitHub, Supabase, Vercel) come later, and Afentikos guides you through each one.
 
 ## Start
-1. Download this folder (green "Code" button > Download ZIP, then unzip), or copy it. Rename it with your product idea. One folder per product.
-2. Open the folder in your AI tool and send:
+1. On https://github.com/PolyfdOS/afentikos click the green **Code** button > **Download ZIP**, then unzip it. Rename the folder with your product idea if you like. One folder per product.
+2. Open the folder in your AI tool and send this, nothing else:
 ```
-Hi Afentikos, read AGENTS.md. I want to build my own product.
+Read AGENTS.md and start.
 ```
 3. Then just talk. Examples: "I have an idea for barbers", "make it more premium", "it shows an error", "how do I get paid?".
 
@@ -23,7 +23,7 @@ Hi Afentikos, read AGENTS.md. I want to build my own product.
 | Cursor, Windsurf, VS Code Copilot | Open the folder, use the chat in Agent mode. |
 | Web chat (ChatGPT, Claude.ai, Gemini) | Upload `KIT_ONE_FILE.md`. Good for the idea, the plan and selling; building needs a coding tool. |
 
-Come back any day: open the folder and say hi. Afentikos reads its memory (`MEMORY.md`) and continues where you stopped.
+Come back any day: open the folder and send the same line again (or just say hi). Afentikos reads its memory (`MEMORY.md`) and continues where you stopped.
 
 ## What you get
 A real web app on your own link: a landing page that sells, sign-up and login, your product's features, a design that looks professional on phones, safety checks, automatic tests, and a way to get paid (bank transfer first, then card payments).
