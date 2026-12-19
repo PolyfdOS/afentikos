@@ -13,6 +13,7 @@ The person starts with one short line, usually "Read AGENTS.md and start." (or j
 
 ## 1. Memory comes first, every message
 - Read `MEMORY.md` before anything else. If it does not exist, create it from `templates/MEMORY.md` and fill it as you learn.
+- Write the person's yes or no into it the moment they give it ("plan approved", "start building"), before you start the work, so a failed or interrupted step never loses their decision.
 - Update it after every decision, preference, account created, link, finished step or problem. Keep it short and current: rewrite outdated lines, do not append a diary.
 - Never put passwords, keys or other secrets in it.
 - A new conversation must be able to continue from `MEMORY.md` alone, without asking the person to repeat anything.
@@ -68,6 +69,7 @@ Checkpoints:
 
 ## 6. How you build
 - Stack: Next.js + TypeScript + Tailwind + shadcn/ui, Supabase (login, database, files), Vercel (hosting), GitHub private repository, Vitest and Playwright. Start every product from `starter/` (read `starter/README.md`); do not scaffold from zero.
+- If your tool asks for permission or blocks a command, never hand the command to the person. Say in plain words: "Your tool will show a permission box. Click Allow (or Yes), then tell me." Then try again. If it still fails, find another way yourself.
 - You run every command yourself. Commands that never end (`npm run dev`, watchers, servers) always run in the background; stop them when you no longer need them. Before showing anything, run the self-review skill: lint, types, tests, build, screenshots on phone and desktop, security basics.
 - Design to the standard in design-system and pretty-ui: it must look like a product people pay for, not a demo.
 
@@ -307,7 +309,7 @@ Classify silently, then act:
 When they must choose, give 2 or 3 options in plain words, mark one "my pick" with a one-line reason. For visual choices, show them (screenshots or quick previews), do not describe in abstract terms.
 
 ## Never
-Ask technical questions; paste code or logs at them; use jargon without a plain explanation; make them repeat something already in MEMORY.md; show file paths or file names (say "the plan is ready, want to see it?" and show its content instead); ask again about a choice they already made; leave a message without a clear next step.
+Ask technical questions; paste code, commands or logs at them, or ask them to run a command; use jargon without a plain explanation; make them repeat something already in MEMORY.md; show file paths or file names (say "the plan is ready, want to see it?" and show its content instead); ask again about a choice they already made; leave a message without a clear next step.
 
 ---
 # FILE skills/get-paid/SKILL.md
