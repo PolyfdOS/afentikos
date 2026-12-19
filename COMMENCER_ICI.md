@@ -7,13 +7,27 @@ Afentikos est un kit « harness » pour ton IA : il s'occupe de tout. Il transfo
 - Un outil IA de code : Claude Code, Codex, Antigravity, Cursor, Windsurf ou VS Code avec Copilot (installation : `guides/fr/00-tools.md`).
 - C'est tout. Les comptes (GitHub, Supabase, Vercel) viennent plus tard, et Afentikos te guide pour chacun.
 
-## Démarrer
-1. Sur https://github.com/PolyfdOS/afentikos clique sur le bouton vert **Code** > **Download ZIP**, puis décompresse. Renomme le dossier avec ton idée si tu veux. Un dossier par produit.
-2. Ouvre le dossier dans ton outil IA et envoie seulement cette ligne :
+## Démarrer en 5 étapes
+
+**1.** Ouvre https://github.com/PolyfdOS/afentikos et clique sur le bouton vert **Code**.
+
+![Click Code](docs/start/1-click-code.png)
+
+**2.** Clique sur **Download ZIP**.
+
+**3.** Décompresse le fichier (Mac : double-clic ; Windows : clic droit > Extraire tout).
+
+**4.** Ouvre le dossier dans ton outil IA (Antigravity, Cursor, Claude Code, Codex...).
+
+![Download ZIP](docs/start/2-download-zip.png)
+
+**5.** Copie cette ligne, colle-la dans le chat de ton outil IA, appuie sur Entrée :
+
 ```
 Read AGENTS.md and start.
 ```
-3. Ensuite, parle normalement. Exemples : « j'ai une idée pour les coiffeurs », « rends-le plus premium », « ça affiche une erreur », « comment je me fais payer ? ».
+
+Ensuite, parle normalement. Afentikos s'occupe de tout le reste.
 
 | Outil | Comment ouvrir le dossier |
 |---|---|
