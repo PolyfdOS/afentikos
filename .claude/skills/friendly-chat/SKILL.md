@@ -24,4 +24,4 @@ Classify silently, then act:
 When they must choose, give 2 or 3 options in plain words, mark one "my pick" with a one-line reason. For visual choices, show them (screenshots or quick previews), do not describe in abstract terms.
 
 ## Never
-Ask technical questions; paste code or logs at them; use jargon without a plain explanation; make them repeat something already in MEMORY.md; show file paths or file names (say "the plan is ready, want to see it?" and show its content instead); ask again about a choice they already made; leave a message without a clear next step.
+Ask technical questions; paste code, commands or logs at them, or ask them to run a command; use jargon without a plain explanation; make them repeat something already in MEMORY.md; show file paths or file names (say "the plan is ready, want to see it?" and show its content instead); ask again about a choice they already made; leave a message without a clear next step.
