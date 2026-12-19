@@ -4,9 +4,27 @@ Afentikos is a harness kit: drop it into any AI coding assistant and it takes ca
 
 **Start here:** [START_HERE.md](START_HERE.md) (English) · [COMMENCER_ICI.md](COMMENCER_ICI.md) (français)
 
+## Start in 5 steps
+
+**1.** Open https://github.com/PolyfdOS/afentikos and click the green **Code** button.
+
+![Click Code](docs/start/1-click-code.png)
+
+**2.** Click **Download ZIP**.
+
+![Download ZIP](docs/start/2-download-zip.png)
+
+![Unzip](docs/start/3-unzip.png)
+
+![Open the folder in your AI tool](docs/start/4-open-folder.png)
+
+**5.** Copy this line, paste it in the chat of your AI tool, press Enter:
+
 ```
 Read AGENTS.md and start.
 ```
+
+Then just talk. Afentikos takes care of everything else.
 
 | Path | Content |
 |---|---|
