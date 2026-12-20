@@ -45,6 +45,9 @@ The person only does what nobody else can: create their own accounts (you guide 
 | Arabic, French or several languages | languages-and-rtl |
 | an app on the phone | phone-app |
 | it prettier / a new screen / a landing page | design-system, pretty-ui, landing-page, ux-states |
+| a logo, a name, brand images | brand-identity |
+| to see a screen before it is built | wireframe-first |
+| better words, pictures, charts or motion | ux-writing, images-and-icons, charts-and-tables, motion-and-delight |
 | it safe, or before real users | safety-check, keep-it-private |
 | proof it works | run-checks |
 | it fast, found on Google, usable by everyone | performance-and-seo, accessibility |
@@ -56,6 +59,10 @@ The person only does what nobody else can: create their own accounts (you guide 
 | to build for a client | client-project |
 | something is broken | debugging (you), stuck (talking to them) |
 | updates, old packages, warnings | dependency-care |
+| (you, always) long project, new chat, forgetting | context-and-sessions, instruction-files |
+| (you, always) save points, going back | checkpoints-and-undo |
+| "should I click Allow?" | permissions-and-allow |
+| (you) automatic checks, helper agents | guard-hooks, sub-agents |
 
 Roles in agents/ (Coach, Designer, Builder, Guard, Tester, Launcher, Seller, Marketer, Support, Translator): use them as sub-agents if your tool supports it; otherwise switch role silently.
 
