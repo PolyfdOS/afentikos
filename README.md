@@ -31,7 +31,7 @@ Then just talk. Afentikos takes care of everything else.
 | Path | Content |
 |---|---|
 | AGENTS.md | Who Afentikos is, how it talks (never technical questions), memory, checkpoints, rules |
-| skills/ | 36 skills: product, validation, design system, pretty UI, landing pages, engineering standards, self-review, database and login, debugging, safety, tests, performance and SEO, accessibility, launch, payments, legal pointers (Morocco), client projects, memory, accounts, languages and Arabic right to left, emails, admin panel, file uploads, phone app, demo and pitch, social posts |
+| skills/ | 48 skills: product, validation, design system, pretty UI, landing pages, engineering standards, self-review, database and login, debugging, safety, tests, performance and SEO, accessibility, launch, payments, legal pointers (Morocco), client projects, memory, accounts, languages and Arabic right to left, emails, admin panel, file uploads, phone app, demo and pitch, social posts, brand identity, wireframes, UX writing, images, charts, motion, sessions and memory, permissions, save points, helper agents, automatic guards, instruction files |
 | agents/ | Coach, Designer, Builder, Guard, Tester, Launcher, Seller, Marketer, Support, Translator |
 | starter/ | Tested Next.js 16 + Supabase app: landing, login, protected dashboard, Row Level Security, 6 style presets, tests |
 | guides/en, guides/fr | Click-by-click guides: tools, GitHub, Supabase, Vercel, domain, email, payments, business and data |
