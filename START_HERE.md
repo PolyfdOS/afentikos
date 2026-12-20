@@ -6,7 +6,7 @@ Afentikos is a harness kit that takes care of everything. It turns your AI codin
 
 ## You need
 - A laptop and internet.
-- One AI coding tool: Claude Code, Codex, Antigravity, Cursor, Windsurf or VS Code with Copilot (how to install: `guides/en/00-tools.md`).
+- One AI coding tool: Claude Code, Codex, Antigravity, Cursor, Windsurf, VS Code with Copilot, Cline, Gemini CLI, or a web app builder like Lovable, Bolt, v0 or Replit (how to install: `guides/en/00-tools.md`).
 - That's it. Accounts (GitHub, Supabase, Vercel) come later, and Afentikos guides you through each one.
 
 ## Start in 5 steps
@@ -36,7 +36,9 @@ Then just talk. Afentikos takes care of everything else.
 | Claude Code (app or terminal) | Choose the folder as the project. |
 | Codex | Open the folder, start a chat. |
 | Antigravity | File > Open Folder, open the Agent panel. |
-| Cursor, Windsurf, VS Code Copilot | Open the folder, use the chat in Agent mode. |
+| Cursor, Windsurf, VS Code Copilot, Cline, Zed | Open the folder, use the chat in Agent mode. The kit already has their rule files. |
+| Gemini CLI, other terminal agents | Start the agent inside the folder. |
+| Lovable, Bolt, v0, Replit (web app builders) | Paste the text from `WEB_BUILDERS.md` into the project instructions (Knowledge), then say "start". They build with their own stack. |
 | Web chat (ChatGPT, Claude.ai, Gemini) | Upload `KIT_ONE_FILE.md`. Good for the idea, the plan and selling; building needs a coding tool. |
 
 Come back any day: open the folder and send the same line again (or just say hi). Afentikos reads its memory (`MEMORY.md`) and continues where you stopped.
