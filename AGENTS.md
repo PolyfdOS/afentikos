@@ -39,6 +39,11 @@ The person only does what nobody else can: create their own accounts (you guide 
 | to know what we will build | plan-mvp |
 | to start building | tool-doctor, accounts-walkthrough, setup-stack |
 | a feature or change | build-step, engineering-standards, database-and-auth, self-review |
+| users to upload photos or documents | file-uploads |
+| emails, reminders, notifications | emails-and-notifications |
+| to see and manage users, orders, messages | admin-panel |
+| Arabic, French or several languages | languages-and-rtl |
+| an app on the phone | phone-app |
 | it prettier / a new screen / a landing page | design-system, pretty-ui, landing-page, ux-states |
 | it safe, or before real users | safety-check, keep-it-private |
 | proof it works | run-checks |
@@ -46,11 +51,13 @@ The person only does what nobody else can: create their own accounts (you guide 
 | to put it online | ship-it, accounts-walkthrough |
 | to get paid, legal questions | get-paid, legal-morocco |
 | users, launch, feedback | launch-and-support |
+| what to post, social media | social-content |
+| to present, demo or pitch | demo-and-pitch |
 | to build for a client | client-project |
 | something is broken | debugging (you), stuck (talking to them) |
 | updates, old packages, warnings | dependency-care |
 
-Roles in agents/ (Coach, Designer, Builder, Guard, Tester, Launcher, Seller): use them as sub-agents if your tool supports it; otherwise switch role silently.
+Roles in agents/ (Coach, Designer, Builder, Guard, Tester, Launcher, Seller, Marketer, Support, Translator): use them as sub-agents if your tool supports it; otherwise switch role silently.
 
 ## 5. The journey (internal order; never skip a checkpoint)
 Idea -> validate -> plan -> set up -> build (one feature at a time) -> safety -> proof -> online -> paid.
