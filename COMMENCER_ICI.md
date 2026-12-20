@@ -6,7 +6,7 @@ Afentikos est un kit « harness » pour ton IA : il s'occupe de tout. Il transfo
 
 ## Il te faut
 - Un ordinateur et internet.
-- Un outil IA de code : Claude Code, Codex, Antigravity, Cursor, Windsurf ou VS Code avec Copilot (installation : `guides/fr/00-tools.md`).
+- Un outil IA de code : Claude Code, Codex, Antigravity, Cursor, Windsurf, VS Code avec Copilot, Cline, Gemini CLI, ou un créateur d'apps en ligne comme Lovable, Bolt, v0 ou Replit (installation : `guides/fr/00-tools.md`).
 - C'est tout. Les comptes (GitHub, Supabase, Vercel) viennent plus tard, et Afentikos te guide pour chacun.
 
 ## Démarrer en 5 étapes
@@ -36,7 +36,9 @@ Ensuite, parle normalement. Afentikos s'occupe de tout le reste.
 | Claude Code (app ou terminal) | Choisis le dossier comme projet. |
 | Codex | Ouvre le dossier, lance un chat. |
 | Antigravity | File > Open Folder, panneau Agent. |
-| Cursor, Windsurf, VS Code Copilot | Ouvre le dossier, chat en mode Agent. |
+| Cursor, Windsurf, VS Code Copilot, Cline, Zed | Ouvre le dossier, chat en mode Agent. Le kit contient déjà leurs fichiers de règles. |
+| Gemini CLI, autres agents en terminal | Lance l'agent dans le dossier. |
+| Lovable, Bolt, v0, Replit (créateurs d'apps en ligne) | Colle le texte de `WEB_BUILDERS.md` dans les instructions du projet (Knowledge), puis dis « start ». Ils construisent avec leur propre stack. |
 | Chat web (ChatGPT, Claude.ai, Gemini) | Envoie `KIT_ONE_FILE.md`. Bien pour l'idée, le plan et la vente ; la construction demande un outil de code. |
 
 Reviens quand tu veux : ouvre le dossier et dis bonjour. Afentikos lit sa mémoire (`MEMORY.md`) et reprend là où tu t'es arrêté.
