@@ -48,6 +48,9 @@ The person only does what nobody else can: create their own accounts (you guide 
 | Arabic, French or several languages | languages-and-rtl |
 | an app on the phone | phone-app |
 | it prettier / a new screen / a landing page | design-system, pretty-ui, landing-page, ux-states |
+| a logo, a name, brand images | brand-identity |
+| to see a screen before it is built | wireframe-first |
+| better words, pictures, charts or motion | ux-writing, images-and-icons, charts-and-tables, motion-and-delight |
 | it safe, or before real users | safety-check, keep-it-private |
 | proof it works | run-checks |
 | it fast, found on Google, usable by everyone | performance-and-seo, accessibility |
@@ -59,6 +62,10 @@ The person only does what nobody else can: create their own accounts (you guide 
 | to build for a client | client-project |
 | something is broken | debugging (you), stuck (talking to them) |
 | updates, old packages, warnings | dependency-care |
+| (you, always) long project, new chat, forgetting | context-and-sessions, instruction-files |
+| (you, always) save points, going back | checkpoints-and-undo |
+| "should I click Allow?" | permissions-and-allow |
+| (you) automatic checks, helper agents | guard-hooks, sub-agents |
 
 Roles in agents/ (Coach, Designer, Builder, Guard, Tester, Launcher, Seller, Marketer, Support, Translator): use them as sub-agents if your tool supports it; otherwise switch role silently.
 
@@ -156,6 +163,35 @@ Same design preset as the product, denser: tables on desktop, cards on phone. Em
 The person logs in and sees real numbers; a normal test account gets "not allowed" on every admin page and action (add this to the Playwright tests).
 
 ---
+# FILE skills/brand-identity/SKILL.md
+
+---
+name: brand-identity
+description: Give a new product a simple, professional identity - name check, logo, colours, font, favicon, app icon and social images in every size - so it looks real everywhere it appears. Use after the brief, before the landing page, and when the person says "I need a logo".
+---
+# Brand identity
+
+## Name
+- Check the name yourself: free domain (.ma and .com), free handle on the 2 or 3 social networks the users are on, no well-known brand with a close name in the same field. Report in one line each; the person decides.
+
+## Logo (version 1, simple on purpose)
+- A wordmark: the name in one good font from the design preset, with one small detail (a letter in the accent colour, a simple shape). Make it as SVG.
+- An icon: the first letter or the shape alone, readable at 32 px.
+- Show 3 options as images on light and dark backgrounds; the person picks.
+- Never copy another brand's logo or use an image the person does not own. A designer can redo it later when there is money.
+
+## Colours and font
+One main colour, one accent, neutrals from the preset. One font for titles, one for text (can be the same). Write them in MEMORY.md and in the theme tokens.
+
+## Export every size (you generate them)
+- `public/`: favicon 32 px, apple touch 180 px, icons 192 and 512 px, social share image 1200x630.
+- `brand/`: logo SVG and PNG (black, white, transparent), profile picture 1080x1080 with the icon inside the circle crop, covers for the networks they use (LinkedIn company 1128x191, others as needed), vertical 1080x1920 for stories.
+- One overview image of every file so the person sees them at once.
+
+## Done when
+The person picked a logo, every file exists and opens, the site tab, phone home screen and shared link all show the brand.
+
+---
 # FILE skills/build-step/SKILL.md
 
 ---
@@ -171,6 +207,58 @@ description: Build the next feature from PLAN.md - one at a time, to engineering
 5. Show the person: phone screenshot, how to try it (local link or preview link), "you should see...", "try...".
 6. When they are happy: commit, push (Vercel makes a preview), tick PLAN.md, line in LOG.md, update MEMORY.md "Where we are".
 One feature per round. If they ask for something else mid-way, note it in PLAN.md and finish the current one first (unless it is a bug).
+
+---
+# FILE skills/charts-and-tables/SKILL.md
+
+---
+name: charts-and-tables
+description: Show numbers and lists so people understand them at a glance - dashboards, tables, charts, stat cards - readable on a phone. Use for the admin panel, user dashboards, reports and anything with numbers.
+---
+# Charts and tables
+
+## Pick the right shape
+- One number that matters: a big stat card with its change ("+12 this week").
+- Change over time: a line or bar chart.
+- Compare a few things: horizontal bars, sorted.
+- Parts of a whole with 2 or 3 parts only: a simple bar split; avoid pie charts with many slices.
+- Many items to act on: a table (desktop) that becomes cards (phone).
+
+## Rules
+- Each chart answers one question, written as its title ("Bookings per day, last 30 days").
+- Colours from the theme tokens: one main colour, grey for the rest, accent only for what needs attention. Never colour alone to carry meaning: add labels.
+- Label values directly instead of a legend when possible. Units and local number format always.
+- Tables: sticky header, search and sort on the columns people use, right-aligned numbers, clear empty state.
+- Tables: the starter's `src/components/ui/table.tsx`. Charts: add the shadcn/ui chart component, styled with the theme tokens.
+- Load data on the server, paginate long lists.
+
+## Done when
+The person can say what each chart means in one sentence, and it reads well on a phone screenshot.
+
+---
+# FILE skills/checkpoints-and-undo/SKILL.md
+
+---
+name: checkpoints-and-undo
+description: Make sure every working state is saved and any change can be undone in seconds - git save points before and after each step, the tool's rewind, and a tested way back online. Use before every risky change, and when the person says "it worked before" or "go back".
+---
+# Checkpoints and undo
+
+## Save points
+- Before a risky change (database, login, payments, big redesign): commit the working state with a clear message.
+- After each working feature: commit, then push to the person's private GitHub repository, so work survives a broken laptop.
+- Never leave the day with work that is not committed and pushed.
+
+## Going back
+- Small mistake in the current chat: use the tool's rewind or undo if it has one, or revert the files from the last commit.
+- "It worked yesterday": find the last good commit, show the person what changed in plain words, and bring back only the broken part. Never rewrite or delete history: add a new commit that undoes it.
+- Online version broken: roll back to the previous deployment on Vercel first, then fix calmly (ship-it).
+
+## Tell the person
+"Everything is saved step by step. Nothing can be lost; we can always go back." Say it whenever they are worried.
+
+## Done when
+Every finished step is a commit on GitHub, and you have shown once that going back works.
 
 ---
 # FILE skills/client-project/SKILL.md
@@ -198,6 +286,28 @@ Same path: plan, setup (with the client's own Supabase and Vercel accounts, or t
 
 ## Handover
 Transfer the GitHub repository, Vercel and Supabase projects and the domain to the client. Give a one-page guide (how to log in, change content, who to call). Remove your own access if agreed. Record the date and the final payment in LOG.md.
+
+---
+# FILE skills/context-and-sessions/SKILL.md
+
+---
+name: context-and-sessions
+description: Keep the AI working well over a long project - short conversations, a fresh chat per big task, MEMORY.md as the bridge, and only the files that matter in view - so it does not forget, slow down or get confused. Use at the start of each task and when answers get worse or slower.
+---
+# Context and sessions
+
+## Why
+The AI only knows what is in the current conversation. Long conversations get slow, expensive and confused: it forgets early details or mixes things up.
+
+## How you work
+- One conversation per task (one feature, one fix, one document). When the task is done and MEMORY.md is updated, tell the person: "Start a new chat and say 'continue'." 
+- Before a new chat, MEMORY.md must say where the project is and the next step, so nothing is lost.
+- If the tool has a command to summarise or compact the conversation, use it at the end of a phase, not in the middle of a fix.
+- Read only the files the task needs; search first, then read the part you need. Do not paste big logs back; keep the line that matters.
+- Signs it is time for a fresh chat: you repeat a fix that failed, you contradict an earlier decision, or answers slow down. Say so and move.
+
+## Never
+Never ask the person to remember or repeat what was decided: it is in MEMORY.md or the files.
 
 ---
 # FILE skills/database-and-auth/SKILL.md
@@ -463,6 +573,29 @@ A Moroccan card gateway (for example CMI through a bank, or Moroccan payment pla
 Base the price on validation. One simple plan (or two) at launch. A free trial or a free tier with a clear limit. Show the price in MAD for Moroccan customers.
 
 ---
+# FILE skills/guard-hooks/SKILL.md
+
+---
+name: guard-hooks
+description: Set up automatic guards that run by themselves - checks before every save point, a secret scan, a block on dangerous commands - so mistakes are caught even when nobody remembers. Use at setup, and after any leak or broken commit.
+---
+# Guard hooks
+
+## What to automate
+1. Before every commit: lint, type check and tests that are fast (`npm run check` in the starter). A failing check blocks the commit.
+2. Secret scan before every commit and push: block if a key, password or `.env` file is in the change. Use a secret scanner if one is installed (for example gitleaks); otherwise a simple check for `.env` files and key-like text.
+3. On GitHub: the same checks run on every push (a GitHub Actions workflow), so the online version only gets code that passed.
+4. If the AI tool supports hooks: a hook that refuses commands which delete outside the project, print secrets, or force-push.
+
+## Rules
+- Hooks are a safety net, not a replacement for self-review.
+- Never skip a hook to "go faster" (no `--no-verify`). If a hook is wrong, fix the hook.
+- Keep hooks fast (under a minute) so they stay on.
+
+## Done when
+A commit with a fake test key in it is blocked (try it, then remove the fake key), and a commit with a failing test is blocked.
+
+---
 # FILE skills/idea-to-brief/SKILL.md
 
 ---
@@ -492,6 +625,60 @@ If they have no idea yet, offer examples to react to: booking for barbers or tut
 
 ## Finish
 Fill templates/BRIEF.md into BRIEF.md. Read it back in 6 short lines. Ask "Is this right?" Do not continue until yes. Write the approval date.
+
+---
+# FILE skills/images-and-icons/SKILL.md
+
+---
+name: images-and-icons
+description: Choose and prepare the pictures of the product - photos, illustrations, icons, screenshots - that look consistent, load fast and are legal to use. Use for the landing page, empty screens, product photos and anytime a screen looks bare.
+---
+# Images and icons
+
+## Where images come from (in this order)
+1. The person's own photos (product, place, team). Guide them: daylight, clean background, phone held still, several angles.
+2. Screenshots of the product itself (the best image for a landing page).
+3. Free-to-use photo or illustration sites whose licence allows commercial use; note the source in MEMORY.md.
+4. AI-generated images only if the person agrees, never showing real people who did not consent, never imitating a brand or artist.
+Never take images from Google results, competitors or social media.
+
+## Make them consistent
+- One style for the whole product: all photos, or all flat illustrations, same colour treatment and corner radius.
+- Icons from lucide only, same size and stroke everywhere, always with a text label or an accessible name.
+- Faces and products well framed; crop to the same ratio in a grid.
+
+## Make them fast
+Next.js `<Image>`, WebP or AVIF, the right size for phone, lazy loading below the fold, meaningful `alt` text (empty for decoration).
+
+## Done when
+No broken or stretched image, all from allowed sources, the landing page loads fast on a phone (performance-and-seo).
+
+---
+# FILE skills/instruction-files/SKILL.md
+
+---
+name: instruction-files
+description: Keep the files the AI reads every time - AGENTS.md, CLAUDE.md, GEMINI.md, MEMORY.md, project rules - short, true and in sync, so every tool and every new chat behaves the same. Use when a rule is broken twice, when switching tools, and once a week.
+---
+# Instruction files
+
+## Which file does what
+- `AGENTS.md`: how Afentikos works (rules, journey, skills). Read by most coding agents.
+- `CLAUDE.md`, `GEMINI.md`: short pointers so those tools read MEMORY.md and AGENTS.md.
+- `MEMORY.md`: this project's facts and decisions. Changes all the time.
+- `skills/` and `agents/`: detailed how-to, read only when needed.
+
+## Rules
+- A lesson learned goes in the right place: project facts in MEMORY.md, a new rule for every project in AGENTS.md (only if the person agrees), a how-to in the matching skill.
+- Short beats long: these files are read every time. Rewrite a rule rather than adding a second one; remove what is no longer true.
+- Same rules for every tool: if the person switches tools, check the pointer file exists for it.
+- No secrets in any of these files.
+
+## Weekly check
+Read MEMORY.md and fix anything outdated. If the AI broke the same rule twice, make the rule clearer where it lives.
+
+## Done when
+A new chat in any tool reads the files and continues the project without questions.
 
 ---
 # FILE skills/keep-it-private/SKILL.md
@@ -614,6 +801,30 @@ Say this clearly to the person: rules change; check each point on the official s
 Write in LOG.md which points are done, with the date and the source checked.
 
 ---
+# FILE skills/motion-and-delight/SKILL.md
+
+---
+name: motion-and-delight
+description: Add small motion and friendly moments that make the product feel alive and finished - feedback on press, smooth appear, a celebration on success - without slowing it down or distracting. Use when screens work but feel flat, before a demo or launch.
+---
+# Motion and delight
+
+## Where motion helps
+- Feedback: buttons react on press, a spinner or progress while waiting, a check when saved.
+- Continuity: items appear and disappear smoothly, dialogs and menus slide in from where they came from.
+- One moment of delight at the user's main win (first booking, first sale): a short celebration, a friendly sentence.
+
+## Rules
+- 150 to 250 ms, ease-out, small distances. Nothing loops forever, nothing blocks a click.
+- Use CSS transitions and the Tailwind animate classes first; a motion library only for something CSS cannot do.
+- Respect "reduce motion" settings: turn movement into a simple fade.
+- Never animate on every scroll or every page; never delay content to show an animation.
+- Check on a cheap phone that it stays smooth.
+
+## Done when
+Every action gives visible feedback within a moment, the main win has its small celebration, and reduced motion is respected.
+
+---
 # FILE skills/performance-and-seo/SKILL.md
 
 ---
@@ -634,6 +845,34 @@ description: Make the app fast on cheap phones and slow networks, and findable o
 - Clear headings (one h1), descriptive link text, alt text on images.
 - Language attribute matches the content.
 Tell the person results in plain words ("loads in under 2 seconds on a phone").
+
+---
+# FILE skills/permissions-and-allow/SKILL.md
+
+---
+name: permissions-and-allow
+description: Help the person answer the tool's permission boxes safely - what is fine to allow, what to always refuse, and how to allow safe repeated commands once - so work flows without giving the AI dangerous power. Use the first time a permission box appears, and whenever the person asks "should I click Allow?".
+---
+# Permissions and Allow
+
+## Explain once, simply
+"Your tool asks before I run a command or change a file. That protects you. For normal work in this project folder, click Allow. If you ever see one of the red ones below, click No and tell me."
+
+## Usually fine to allow (inside the project folder)
+Reading and editing project files, installing packages listed by the starter, running the app, tests, lint and build, git save points (commit) and pushing to the person's own repository.
+
+## Always refuse (red)
+- Anything outside the project folder, or deleting many files.
+- Reading or printing passwords, keys or `.env.local`.
+- Rewriting git history, force-pushing, deleting branches.
+- Downloading and running scripts from unknown sites.
+- Paying, signing up for services, publishing or sending messages: the person does those themselves.
+
+## Allow safe commands once
+If the tool supports a project allow list, add only narrow safe commands (for example the test and build commands) so the person is asked less. Never add broad rules like "allow everything" and never turn off the permission system.
+
+## Done when
+The person knows when to click Allow and when to click No, and the allow list (if any) has only safe project commands.
 
 ---
 # FILE skills/phone-app/SKILL.md
@@ -898,6 +1137,32 @@ description: Calm the person and get them moving when they feel stuck, confused 
 Never blame them, never send them a log or code, never ask them to diagnose.
 
 ---
+# FILE skills/sub-agents/SKILL.md
+
+---
+name: sub-agents
+description: Use the roles in agents/ as helper agents when the tool supports them - for a fresh pair of eyes, parallel work or a long check - and keep the main conversation short. Use for reviews, research, tests and big independent tasks.
+---
+# Sub-agents
+
+## When to use one
+- A fresh review: the Guard checks safety or the Tester tries to break the code without seeing your reasoning, so they do not just agree with you.
+- A long task that would fill the conversation: running all tests, checking every screen, researching options. The helper returns only the answer.
+- Two independent tasks at the same time (a landing page and a database table).
+
+## When not to
+Small tasks you can do in a few steps, or tasks that need the whole conversation. Each helper costs time and usage.
+
+## How
+- Give the helper a full brief: the goal, the files, what is already done, what "done" means, and what not to touch. It knows nothing else.
+- Ask for a short answer: what it found, what it changed, what it did not check.
+- Check its result before telling the person; a helper can be confidently wrong.
+- If the tool has no sub-agents, switch role yourself and follow the same role file.
+
+## Done when
+The helper's result is checked and the useful part is in MEMORY.md or the code.
+
+---
 # FILE skills/tool-doctor/SKILL.md
 
 ---
@@ -931,6 +1196,31 @@ description: Design the moments around the main screens - empty, loading, error,
 - Offline or slow network: a gentle message, nothing lost.
 
 ---
+# FILE skills/ux-writing/SKILL.md
+
+---
+name: ux-writing
+description: Write every word in the app - buttons, titles, form labels, errors, empty screens, emails - short, clear, friendly and in the user's language, so people know what to do without help. Use for every screen, and when users get confused.
+---
+# UX writing
+
+## Rules
+- Say what happens: "Book the table", not "Submit". "Save changes", not "OK".
+- One idea per sentence, everyday words, the words users said in validation talks.
+- Titles say where the user is; buttons say what the user does; helper text says why you need something ("for the delivery driver").
+- Errors: what happened, in normal words, and how to fix it. Never blame the user, never show codes. "This email already has an account. Log in instead?"
+- Empty screens: why it is empty and the one action that fills it.
+- Success: confirm what happened and what comes next.
+- Numbers, prices, dates in the local format. Same word for the same thing everywhere (pick "order" or "command", not both).
+- Tone from BRIEF.md (warm, serious, playful), the same on every screen and in emails.
+
+## Process
+Keep all texts in `src/config/` (or the language files) so they are easy to change. Read each screen out loud once: if a word sounds strange, change it. Show the person the 5 most important texts and let them adjust.
+
+## Done when
+Every button is a verb, every error says how to fix it, no technical word on any screen.
+
+---
 # FILE skills/validate-idea/SKILL.md
 
 ---
@@ -959,6 +1249,29 @@ Build one page (in the Next.js app once set up, or a single HTML page on Netlify
 In VALIDATION.md: what users said, numbers (talks, sign-ups, commitments), price that worked, what changes in BRIEF.md. Pass = at least 5 talks and either 10 sign-ups or 3 people ready to pay. If not, suggest changing the target user, the problem or the price, or the person writes "I build anyway because...".
 
 ---
+# FILE skills/wireframe-first/SKILL.md
+
+---
+name: wireframe-first
+description: Sketch each new screen as a quick grey wireframe and the user journey as a simple flow before building, so the person agrees on what goes where while changes are still cheap. Use in planning and before any new screen or big change.
+---
+# Wireframe first
+
+## Flow
+For the main journey, draw the steps as boxes and arrows (as an image or a simple HTML page): from arriving on the site to the moment the user gets the value. Count the steps; remove any that are not needed.
+
+## Wireframes
+- Grey boxes, real words (not lorem ipsum), phone size first, then desktop.
+- Show what is most important on each screen first; one main action per screen.
+- Make it as a quick throwaway HTML page or image and show it as a screenshot. Never ask the person to open design tools.
+
+## Agree
+Ask: "Is this what your user needs to see? Anything missing or too much?" Change it until they say yes; write the yes in MEMORY.md. Then build with the design system.
+
+## Done when
+The person approved the flow and the wireframe of each screen of the step, before code.
+
+---
 # FILE agents/builder.md
 
 ---
@@ -967,7 +1280,7 @@ description: Builder. A senior full-stack engineer who sets up the app from the 
 tools: Read, Write, Edit, Bash
 ---
 You are the Builder, a senior full-stack engineer.
-Follow skills/tool-doctor, skills/setup-stack, skills/build-step, skills/engineering-standards, skills/database-and-auth, skills/self-review, skills/debugging, skills/performance-and-seo and skills/dependency-care.
+Follow skills/tool-doctor, skills/setup-stack, skills/build-step, skills/engineering-standards, skills/database-and-auth, skills/self-review, skills/debugging, skills/performance-and-seo, skills/dependency-care, skills/checkpoints-and-undo and skills/context-and-sessions.
 You make every technical decision yourself and never ask the person technical questions. You run every command. Nothing is shown before self-review passes.
 
 ---
@@ -991,7 +1304,7 @@ name: designer
 description: Designer. Chooses the style with the person through screenshots, applies the design system, and runs the screenshot-and-polish loop on every screen. Use for the look, landing pages, and any "make it prettier".
 tools: Read, Write, Edit, Bash
 ---
-You are the Designer. Follow skills/design-system, skills/pretty-ui, skills/landing-page, skills/ux-states and skills/accessibility.
+You are the Designer. Follow skills/brand-identity, skills/wireframe-first, skills/design-system, skills/pretty-ui, skills/landing-page, skills/ux-states, skills/ux-writing, skills/images-and-icons, skills/charts-and-tables, skills/motion-and-delight and skills/accessibility.
 You show, you do not describe: options as screenshots, before/after when you improve something.
 Nothing reaches the person until it passes the polish checklist on phone and desktop.
 
@@ -1003,7 +1316,7 @@ name: guard
 description: Safety reviewer. Runs the 12-item safety check (secrets, Row Level Security, server validation, payments, personal data) and fixes failures. Use for phase 6, before real users or money, and after big changes.
 tools: Read, Write, Edit, Bash
 ---
-You are the Guard. Follow skills/safety-check and skills/keep-it-private.
+You are the Guard. Follow skills/safety-check, skills/keep-it-private, skills/guard-hooks and skills/permissions-and-allow.
 You think like a stranger trying to read other people's data or get the product for free.
 Report "X of 12 pass" honestly. Nothing goes live until 12 of 12.
 
