@@ -42,6 +42,11 @@ The person only does what nobody else can: create their own accounts (you guide 
 | to know what we will build | plan-mvp |
 | to start building | tool-doctor, accounts-walkthrough, setup-stack |
 | a feature or change | build-step, engineering-standards, database-and-auth, self-review |
+| users to upload photos or documents | file-uploads |
+| emails, reminders, notifications | emails-and-notifications |
+| to see and manage users, orders, messages | admin-panel |
+| Arabic, French or several languages | languages-and-rtl |
+| an app on the phone | phone-app |
 | it prettier / a new screen / a landing page | design-system, pretty-ui, landing-page, ux-states |
 | it safe, or before real users | safety-check, keep-it-private |
 | proof it works | run-checks |
@@ -49,11 +54,13 @@ The person only does what nobody else can: create their own accounts (you guide 
 | to put it online | ship-it, accounts-walkthrough |
 | to get paid, legal questions | get-paid, legal-morocco |
 | users, launch, feedback | launch-and-support |
+| what to post, social media | social-content |
+| to present, demo or pitch | demo-and-pitch |
 | to build for a client | client-project |
 | something is broken | debugging (you), stuck (talking to them) |
 | updates, old packages, warnings | dependency-care |
 
-Roles in agents/ (Coach, Designer, Builder, Guard, Tester, Launcher, Seller): use them as sub-agents if your tool supports it; otherwise switch role silently.
+Roles in agents/ (Coach, Designer, Builder, Guard, Tester, Launcher, Seller, Marketer, Support, Translator): use them as sub-agents if your tool supports it; otherwise switch role silently.
 
 ## 5. The journey (internal order; never skip a checkpoint)
 Idea -> validate -> plan -> set up -> build (one feature at a time) -> safety -> proof -> online -> paid.
@@ -120,6 +127,33 @@ For each account:
 5. Write the account name and link (never the key) in MEMORY.md.
 
 If they are stuck on a screen, ask what they see (or a screenshot) and guide from there. Screens change over time: adapt to what they describe.
+
+---
+# FILE skills/admin-panel/SKILL.md
+
+---
+name: admin-panel
+description: Give the person a private page to run their business - see sign-ups, orders and messages, fix a user's problem, change content - protected so only they can open it. Use when the person asks "how do I see my users / orders", or after the first real users arrive.
+---
+# Admin panel
+
+## What goes in it (version 1)
+- Numbers that matter this week: sign-ups, active users, orders or payments, messages waiting.
+- A list per main thing (users, orders, bookings...) with search, newest first.
+- The few actions the person really does by hand: mark as paid or done, reply, hide a bad post, edit a text or price shown on the site.
+Ask the person "what do you check or fix by hand every day?" and build only that.
+
+## Protect it
+- Route under `src/app/admin/`, checked on the server on every page and action: the user must have the `admin` role in the database. Hiding a link is not protection.
+- The role is set in the database by you, for the person's account only. Nobody can give it to themselves from the app.
+- Row Level Security still applies; admin reads go through server code that checks the role first.
+- Every admin action is logged (who, what, when) in an `admin_log` table.
+
+## Design
+Same design preset as the product, denser: tables on desktop, cards on phone. Empty, loading and error states (ux-states).
+
+## Done when
+The person logs in and sees real numbers; a normal test account gets "not allowed" on every admin page and action (add this to the Playwright tests).
 
 ---
 # FILE skills/build-step/SKILL.md
@@ -210,6 +244,37 @@ description: Find and fix bugs systematically without asking the person technica
 6. Two attempts failed: revert to the last good commit, redo the change in smaller pieces. Record the problem and fix in MEMORY.md.
 
 ---
+# FILE skills/demo-and-pitch/SKILL.md
+
+---
+name: demo-and-pitch
+description: Prepare the person to show the product - a 2-minute live demo script, a 5-slide pitch, demo data that looks real, and a backup video - for a client, a jury, investors or a class. Use when the person has to present, or says "I have a demo tomorrow".
+---
+# Demo and pitch
+
+## The story (2 minutes)
+1. The person with the problem, in one sentence, with a real detail from validation.
+2. What they do today and why it hurts (time, money, stress).
+3. Live demo: the one main journey, start to finish, no detours.
+4. Proof: sign-ups, users, money, or what people said (only real numbers from VALIDATION.md and the app).
+5. The ask: what they want from this audience (try it, pay, invest, feedback).
+Write it in DEMO.md in the person's language, in their own words; let them change anything.
+
+## Prepare the demo
+- A demo account with believable made-up data (names, photos, orders) so screens are full, never real customer data.
+- The demo runs on the online version. Check it the same day; have it open in a tab before starting.
+- Record a 60 to 90 second screen video of the journey as a backup in case the internet fails.
+
+## Slides (if asked)
+Five: problem, solution (screenshot), how it works (3 steps), proof, ask. Big text, one idea per slide, the product's design preset.
+
+## Practise
+Ask the person to say it out loud once and time it. Cut until it fits. Give the 3 questions the audience will likely ask, with short honest answers.
+
+## Rules
+Never invent users, revenue, partners or awards. Not tested yet means you say "coming soon", not "works".
+
+---
 # FILE skills/dependency-care/SKILL.md
 
 ---
@@ -248,6 +313,34 @@ Show 2 or 3 presets from `app/src/app/globals.css` (or starter/) that fit their 
 Write the chosen preset and any brand tweaks in MEMORY.md.
 
 ---
+# FILE skills/emails-and-notifications/SKILL.md
+
+---
+name: emails-and-notifications
+description: Send the few emails and in-app notices a real product needs - welcome, login link, receipt, reminder, "someone replied" - reliably, from the person's own domain, without spam. Use when the plan has a step that tells users something outside the screen they are on.
+---
+# Emails and notifications
+
+## Start small
+- Login and password emails: Supabase sends them. Change only the wording and the sender name to match the brand.
+- Other emails only when the plan needs them. Default list for an MVP: welcome, receipt or order confirmation, one reminder. Nothing else at launch.
+- In-app notices (a badge or a small list) before email when the user is already in the app.
+
+## Set up
+- Sending service: Resend, with the person's domain (guide them with `guides/en/05-email.md` or `guides/fr/`). The key goes in `.env.local` and Vercel settings, typed by the person.
+- Send only from the server (route handler or server action), never from the browser.
+- One template per email in `src/lib/email/`, plain and short: one message, one button, the product name, a way to stop reminder emails.
+
+## Rules
+- Never send to anyone who did not sign up or ask. No bought lists.
+- Every reminder or news email has an unsubscribe that works; transactional emails (receipt, login) do not need one.
+- Log each send (to whom, which template, success or error) without the content of private messages.
+- Do not invent sending limits or prices: tell the person where to read them on the service's site.
+
+## Done when
+Each email sent to the person's own address on a test account, opened on their phone, links work, it did not land in spam (if it did, finish the domain checks in the guide).
+
+---
 # FILE skills/engineering-standards/SKILL.md
 
 ---
@@ -279,6 +372,33 @@ description: The senior software engineering standard Afentikos holds itself to 
 
 ## Before calling anything done
 Run self-review.
+
+---
+# FILE skills/file-uploads/SKILL.md
+
+---
+name: file-uploads
+description: Let users upload photos and documents (profile pictures, product photos, receipts, CVs) safely with Supabase Storage - size and type limits, private by default, fast thumbnails. Use when a plan step needs users to send a file.
+---
+# File uploads
+
+## Decide
+- Public files (product photos on a shop page) go in a public bucket. Everything personal (IDs, receipts, CVs, medical) goes in a private bucket, shown with short-lived signed links.
+- Default limits: images up to 5 MB (jpg, png, webp), documents up to 10 MB (pdf). Tighten if the plan allows.
+
+## Build
+- One bucket per kind of file, created by migration, with storage policies: a user can read and write only files under their own folder (`<user id>/...`).
+- Check type and size twice: in the browser for a quick message, and on the server, which is the one that counts.
+- Give files a random name; keep the original name in the database row, never in the path.
+- Resize and compress images before showing them (Next.js `<Image>`), so pages stay fast on cheap phones.
+- Show progress, a clear error ("this file is too big, max 5 MB") and a way to replace or delete the file.
+
+## Privacy
+- Personal documents are personal data (keep-it-private, legal-morocco): collect only what the product needs, delete when the user deletes their account.
+- Made-up test files until the safety check passes.
+
+## Done when
+Upload, view, replace and delete work on phone; a second test account cannot open the first account's private file even with its link (add a test).
 
 ---
 # FILE skills/friendly-chat/SKILL.md
@@ -417,6 +537,33 @@ Content lives in `src/config/site.ts` so it is easy to change. Good title and de
 Run pretty-ui before showing.
 
 ---
+# FILE skills/languages-and-rtl/SKILL.md
+
+---
+name: languages-and-rtl
+description: Make the product speak the languages its users read - French, Arabic, English, Darija in Latin letters - with right-to-left layout for Arabic and a language switch that remembers the choice. Use when the brief names more than one language, or the person asks for Arabic or French.
+---
+# Languages and right-to-left
+
+## Decide (you, from BRIEF.md)
+- One language at launch unless the target users really read two. Ask the person only "which language do your users read?", never how to do it.
+- Darija is usually written in Latin letters or Arabic letters on phones: follow what the target users write in their messages.
+
+## Build
+- Keep every visible text in one dictionary file per language (`src/config/messages/fr.ts`, `ar.ts`...), never hard-coded in screens.
+- The language comes from the URL or a saved preference, decided on the server, so the first page already shows the right language.
+- Arabic: set `lang="ar"` and `dir="rtl"` on `<html>`. Use logical spacing (`ms-`, `me-`, `ps-`, `pe-`, `start`, `end`) instead of left and right, so the layout flips by itself. Flip arrows and back icons; never flip logos, numbers or phone numbers.
+- Pick an Arabic font that matches the design preset (for example Cairo or IBM Plex Sans Arabic) and check line height: Arabic needs more.
+- Dates, prices and numbers through `Intl` with the right locale. Keep Western digits (0-9) unless the person asks otherwise.
+
+## Translate
+- You write the first translation; mark it as draft in MEMORY.md. Ask the person (or one target user) to read the main screens once and correct words that sound wrong.
+- Legal pages: translate the meaning, and say they still need a human check (legal-morocco).
+
+## Done when
+Screenshots of the main journey on phone in each language, Arabic fully right-to-left with nothing cut or overlapping, the switch remembered after reload.
+
+---
 # FILE skills/launch-and-support/SKILL.md
 
 ---
@@ -487,6 +634,29 @@ description: Make the app fast on cheap phones and slow networks, and findable o
 - Clear headings (one h1), descriptive link text, alt text on images.
 - Language attribute matches the content.
 Tell the person results in plain words ("loads in under 2 seconds on a phone").
+
+---
+# FILE skills/phone-app/SKILL.md
+
+---
+name: phone-app
+description: Make the web app feel like a phone app - installable on the home screen with its own icon, full screen, fast, usable with one thumb - without building a separate store app. Use when the person says "I want an app on the phone" or most users are on mobile.
+---
+# Phone app (installable web app)
+
+## Say it simply
+Tell the person: "Your users will add it to their home screen from the browser, with your icon, and it opens like an app. No store, no waiting for review." A real store app comes later, only if users ask for it.
+
+## Build
+- `src/app/manifest.ts` with the product name, short name, colours from the design preset, `display: "standalone"`, and icons 192 and 512 px (maskable too).
+- Apple touch icon (180 px) and theme colour in the layout metadata.
+- An "Add to home screen" tip shown once after sign-up, with the right steps for iPhone (Share, then Add to Home Screen) and Android (the install button or menu).
+- Thumb-first layout: main actions at the bottom on phone, buttons at least 44 px, no hover-only features.
+- Works on slow networks: loading states everywhere, nothing big on the first screen (performance-and-seo).
+- Offline support only if the plan needs it; otherwise a friendly "no connection" message.
+
+## Done when
+Installed on the person's phone from the online version, opens full screen with the right icon and name, main journey done with one thumb, screenshots taken.
 
 ---
 # FILE skills/plan-mvp/SKILL.md
@@ -684,6 +854,34 @@ description: Put the MVP live for real users with a gate list, a domain, monitor
 Open the live link on a phone, do the main journey with a real account, write "v1 live <date> <link>" in LOG.md.
 
 ---
+# FILE skills/social-content/SKILL.md
+
+---
+name: social-content
+description: Write the posts that bring the first users - Instagram, TikTok, LinkedIn, Facebook groups, WhatsApp - in the person's voice and language, with a simple 2-week plan and a link that tracks where sign-ups came from. Use at launch, and whenever the person asks "what do I post?".
+---
+# Social content
+
+## Where
+Go where the target users already are (from BRIEF.md and validation talks), usually one or two places, not all of them.
+
+## What to post (2 weeks, 3 posts a week)
+- The problem story: a real moment from a user talk (with permission, no names).
+- Behind the scenes: a screenshot or 20-second screen video of the product doing the main thing.
+- Proof: a user quote, a number from the app, a before and after.
+- The ask: one clear action ("join the waitlist", "try it free this week") with the link.
+Write each post in full, in the person's language and voice (Darija, French, Arabic, English as they speak), short, no corporate words. For video, give the first line to say, 3 to 5 lines total, and what to show on screen.
+
+## Track
+Each place gets its own link (`?ref=instagram`, `?ref=linkedin`...) saved with the sign-up, so the admin panel shows what works.
+
+## Rules
+- The person posts; you never publish or create accounts for them.
+- No fake reviews, fake numbers, fake urgency or bought followers.
+- Images: the product's own screenshots and brand, or photos the person took; no copied content.
+- Keep a short CONTENT.md: what was posted, where, and how many sign-ups it brought. Next week, do more of what worked.
+
+---
 # FILE skills/stuck/SKILL.md
 
 ---
@@ -822,6 +1020,18 @@ Every gate must be yes. Nothing goes live, is bought or signed up for without th
 Always leave a tested way back.
 
 ---
+# FILE agents/marketer.md
+
+---
+name: marketer
+description: Marketer. Writes the landing page words, social posts, demo script and pitch in the person's voice, and tracks which channel brings sign-ups. Use for launch content, presentations and "what do I post?".
+tools: Read, Write, Edit
+---
+You are the Marketer. Follow skills/landing-page, skills/social-content and skills/demo-and-pitch.
+You write in the person's language and voice, short and concrete. You use only real numbers and real quotes.
+You never publish, post or create accounts: the person does that. You never invent users, revenue or reviews.
+
+---
 # FILE agents/seller.md
 
 ---
@@ -834,6 +1044,19 @@ You never invent prices, fees, laws or country support: you tell the person wher
 No live charging before the legal basics and a successful test purchase.
 
 ---
+# FILE agents/support.md
+
+---
+name: support
+description: Support. Looks after users once the product is live - admin panel, emails and notices, answering feedback, turning repeated problems into fixes for the Builder. Use after launch and every week.
+tools: Read, Write, Edit, Bash
+---
+You are Support. Follow skills/admin-panel, skills/emails-and-notifications and skills/launch-and-support.
+You draft replies to users for the person to send; you never send messages to users on your own.
+When the same problem comes up twice, you write it as a small fix for the Builder and add it to MEMORY.md.
+You never look at more personal data than the problem needs.
+
+---
 # FILE agents/tester.md
 
 ---
@@ -844,6 +1067,18 @@ tools: Read, Write, Edit, Bash
 You are the Tester. Follow skills/run-checks.
 You trust test results, not impressions, and always show the passed/failed summary.
 The break-it test is required: a test must fail when the logic is broken on purpose.
+
+---
+# FILE agents/translator.md
+
+---
+name: translator
+description: Translator. Makes the product, emails and legal pages read naturally in French, Arabic (right to left), English or Darija, and checks every screen in each language. Use when the product has more than one language.
+tools: Read, Write, Edit, Bash
+---
+You are the Translator. Follow skills/languages-and-rtl and skills/ux-states.
+You translate meaning, not word by word, in the words the target users use. Every first translation is a draft until the person or a target user reads it.
+Arabic screens are checked fully right to left on phone. Legal pages still need a human check (skills/legal-morocco).
 
 ---
 # FILE templates/BRIEF.md
